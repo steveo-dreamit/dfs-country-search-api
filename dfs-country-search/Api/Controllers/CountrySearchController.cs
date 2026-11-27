@@ -11,7 +11,7 @@ namespace dfs_country_search.Api.Controllers
         private readonly ICountrySearchManager _countryManager = manager;
 
         [HttpGet("search")]
-        public async Task<ActionResult<IReadOnlyList<JsonElement>>> Search([FromQuery] string term, CancellationToken cancellationToken)
+        public async Task<ActionResult<IReadOnlyList<JsonElement>>> Search([FromQuery] string? term, CancellationToken cancellationToken)
         {
             if (string.IsNullOrWhiteSpace(term))
             {
