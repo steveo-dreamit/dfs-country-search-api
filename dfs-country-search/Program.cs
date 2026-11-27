@@ -1,4 +1,8 @@
 
+using dfs_country_search.Application.Interfaces;
+using dfs_country_search.Application.Managers;
+using dfs_country_search.Application.Services;
+
 namespace dfs_country_search
 {
     public class Program
@@ -8,9 +12,15 @@ namespace dfs_country_search
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            builder.Services.AddScoped<
+                ICountrySearchService,
+                CountrySearchService>();
 
-            builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            builder.Services.AddScoped<
+                ICountrySearchManager,
+                CountrySearchManager>();
+
+            builder.Services.AddControllers();            
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
